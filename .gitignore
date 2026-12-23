@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Veri ve üretilen çıktılar (asla commit edilmez)
+data/raw/
+data/processed/
+*.csv
+*.parquet
+*.xlsx
+
+# Notebook
+.ipynb_checkpoints/
+
+# Ortam dosyaları ve işletim sistemi
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Üretilen grafikler
+reports/figures/*.png
+reports/figures/*.jpg
+reports/figures/*.html

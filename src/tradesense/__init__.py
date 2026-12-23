@@ -1,0 +1,1 @@
+"""TradeSense: hisse sinyali ve backtest simülasyon paketi."""

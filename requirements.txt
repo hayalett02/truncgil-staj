@@ -1,0 +1,18 @@
+# Veri ve yapılandırma
+yfinance>=0.2.40
+pandas>=2.0
+numpy>=1.24
+PyYAML>=6.0
+
+# Görselleştirme
+matplotlib>=3.7
+plotly>=5.15
+
+# Notebook ve test
+jupyter>=1.0
+ipykernel>=6.25
+pytest>=7.4
+
+# Opsiyonel (ML baseline ve mini dashboard)
+scikit-learn>=1.3
+streamlit>=1.28
