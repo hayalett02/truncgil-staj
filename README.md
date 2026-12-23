@@ -9,8 +9,17 @@ Seçili hisse senetleri için günlük OHLCV verisi çeken, teknik göstergelerl
 ```bash
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -e .               # requirements.txt + tradesense paketi
 ```
+
+## Ham veri çekme
+
+```bash
+python -m tradesense.data_loader          # config/settings.yaml üzerinden, cache varsa kullanır
+python -m tradesense.data_loader --refresh # cache'i yeniden indirir
+```
+
+Ham veriler `data/raw/` altına kaydedilir (gitignore ile hariç tutulur).
 
 ## Yapı
 
