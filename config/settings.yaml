@@ -1,0 +1,42 @@
+# TradeSense — tek konfigürasyon dosyası
+# Not: Nihai hisse listesi ve tarih aralığı mentor onayıyla netleştirilir.
+
+data:
+  # MVP varsayılanı: 3 hisse, son 5 yıl
+  tickers:
+    - AAPL
+    - MSFT
+    - GOOGL
+  start: "2021-01-01"
+  end: "2026-12-23"
+  interval: "1d"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  cache_format: "csv"        # csv | parquet
+
+params:
+  sma_fast: 20
+  sma_slow: 50
+  rsi_period: 14
+  rsi_buy: 30
+  rsi_sell: 70
+  volatility_window: 20
+
+backtest:
+  initial_capital: 100000
+  execution: "next_close"    # sinyal t kapanışında, işlem t+1 kapanışında
+  benchmark: "buy_and_hold"
+
+# Komisyon + slippage toplamı (oran)
+cost_scenarios:
+  - name: "no_cost"
+    rate: 0.0
+  - name: "cost_0_1pct"
+    rate: 0.001
+
+# Zaman bazlı split: parametre seçimi yalnızca validation üzerinde,
+# test seti tek seferlik final rapor için ayrılır.
+split_dates:
+  train_end: "2024-12-31"
+  validation_end: "2025-12-31"
+  test_end: "2026-12-23"
